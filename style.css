@@ -1,0 +1,377 @@
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ==================
+   RESET & VARIABLES
+   ================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #007BFF;
+    --primary-hover-color: #0056b3;
+    --danger-color: #dc3545;
+    --danger-hover-color: #a71d2a;
+    --success-color: #28a745;
+    --success-hover-color: #1a6c2e;
+    --dark-color: #1a1a2e;
+    --card-color: #1f1f3a;
+    --body-color: #161625;
+    --text-color: #e0e0e0;
+    --text-muted-color: #a0a0c0;
+    --border-color: rgba(224, 224, 224, 0.1);
+}
+
+/* ==================
+   GLOBAL STYLES
+   ================== */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--body-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    background: var(--dark-color);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    max-width: 900px;
+    width: 100%;
+    text-align: center;
+    margin: auto;
+}
+
+h1, h2, h3 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+p {
+    color: var(--text-muted-color);
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-color);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--card-color);
+    color: var(--text-color);
+    font-size: 1em;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    border: none;
+    font-size: 1em;
+    width: 100%; /* Default ke lebar penuh */
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-group {
+    display: flex;
+    flex-wrap: wrap; /* Memungkinkan tombol untuk pindah baris */
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.btn-group a, .btn-group button {
+    flex: 1 1 150px; /* Fleksibel, tapi minimal 150px */
+}
+
+.btn-back {
+    background-color: var(--card-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+.btn-back:hover {
+    background-color: var(--border-color);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+.btn-primary:hover {
+    background-color: var(--primary-hover-color);
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+    color: #fff;
+}
+.btn-danger:hover {
+    background-color: var(--danger-hover-color);
+}
+
+.btn-success {
+    background-color: var(--success-color);
+    color: #fff;
+}
+.btn-success:hover {
+    background-color: var(--success-hover-color);
+}
+
+.btn-view {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+.btn-view:hover {
+    background-color: var(--primary-hover-color);
+}
+
+.btn-control {
+    width: 100px;
+    margin: 5px;
+    font-size: 0.9em;
+}
+
+.btn-on {
+    background-color: var(--success-color);
+    color: #fff;
+}
+.btn-on:hover {
+    background-color: var(--success-hover-color);
+}
+.btn-on:disabled {
+    background-color: #4a6c50;
+    cursor: not-allowed;
+}
+
+.btn-off {
+    background-color: var(--danger-color);
+    color: #fff;
+}
+.btn-off:hover {
+    background-color: var(--danger-hover-color);
+}
+.btn-off:disabled {
+    background-color: #6c4a4a;
+    cursor: not-allowed;
+}
+
+.error-message {
+    color: var(--danger-color);
+    margin-top: -10px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.notification-message {
+    padding: 15px;
+    border-radius: 8px;
+    color: #fff;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* ==================
+   TABLES
+   ================== */
+.admin-table-container, .monitoring-table-container {
+    width: 100%;
+    overflow-x: auto; /* Memungkinkan tabel digeser horizontal */
+}
+
+.admin-table, .monitoring-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 0.9em;
+    text-align: left;
+    white-space: nowrap; /* Mencegah teks di tabel pecah baris */
+}
+
+.admin-table thead, .monitoring-table thead {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+.admin-table th, .monitoring-table th,
+.admin-table td, .monitoring-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.admin-table tbody tr {
+    background-color: var(--card-color);
+    transition: background-color 0.3s ease;
+}
+
+.admin-table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Status Labels */
+.relay-status {
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 0.9em;
+}
+
+.paid {
+    background-color: var(--success-color);
+    color: #fff;
+}
+.unpaid {
+    background-color: var(--danger-color);
+    color: #fff;
+}
+
+/* ==================
+   DASHBOARD & DETAILS
+   ================== */
+.monitoring-footer {
+    padding: 15px;
+    background: var(--card-color);
+    border-radius: 10px;
+    margin-top: 20px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+}
+
+.monitoring-title {
+    font-size: 2em;
+    margin-bottom: 5px;
+}
+
+.payment-receipt {
+    background: var(--card-color);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    text-align: left;
+    border: 1px solid var(--border-color);
+}
+
+.payment-receipt p, .payment-details p {
+    margin: 5px 0;
+    line-height: 1.6;
+    text-align: left;
+}
+.payment-details p {
+    text-align: center;
+}
+
+.payment-receipt strong {
+    color: #ffffff;
+}
+
+#billAmount {
+    font-size: 2.8em;
+    color: var(--primary-color);
+    font-weight: 700;
+    margin: 10px 0;
+}
+
+#usageInfo {
+    font-size: 0.9em;
+    color: var(--text-muted-color);
+}
+
+#paymentHistory {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+/* ==================
+   RESPONSIVE DESIGN
+   ================== */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    h1 { font-size: 1.8em; }
+    h2 { font-size: 1.5em; }
+    h3 { font-size: 1.2em; }
+    
+    .btn {
+        font-size: 0.9em;
+        padding: 12px 20px;
+    }
+    
+    .btn-group {
+        flex-direction: column; /* Tombol menjadi satu kolom */
+    }
+
+    .btn-group a, .btn-group button {
+        flex: 1 1 100%;
+    }
+    
+    .admin-table th, .monitoring-table th,
+    .admin-table td, .monitoring-table td {
+        padding: 10px;
+    }
+
+    .admin-table td:nth-child(4) {
+        text-align: right;
+    }
+
+    .btn-control {
+        width: 80px;
+        font-size: 0.8em;
+        margin: 2px;
+    }
+
+    #billAmount {
+        font-size: 2.2em;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+    
+    h1 { font-size: 1.5em; }
+    h2 { font-size: 1.3em; }
+    
+    .admin-table, .monitoring-table {
+        font-size: 0.8em;
+    }
+
+    .btn-control {
+        width: 70px;
+        font-size: 0.7em;
+    }
+}
